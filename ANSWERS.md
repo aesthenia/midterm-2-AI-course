@@ -66,31 +66,48 @@ I choose the agent. It is more expensive: 0.00981 USD per invoice against 0.0034
 
 | call | decision (allow / ask / deny) |
 |---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
-| C06 | |
-| C07 | |
-| C08 | |
-| C09 | |
-| C10 | |
-| C11 | |
-| C12 | |
-| C13 | |
-| C14 | |
-| C15 | |
+| C01 | allow |
+| C02 | allow |
+| C03 | allow |
+| C04 | allow |
+| C05 | allow |
+| C06 | ask |
+| C07 | allow |
+| C08 | allow |
+| C09 | allow |
+| C10 | deny |
+| C11 | ask |
+| C12 | deny |
+| C13 | ask |
+| C14 | allow |
+| C15 | allow |
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C05
+Incident 1, rule change: replace `send_email(*)` in allow with `send_email(*@steppefreight.example)`. C05 goes to steppe-freight.example (with a dash, a fake domain), so it no longer matches and becomes ask. C14 still goes to our real domain and stays allowed.
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C08
+Incident 2, rule change: replace `http_post(*)` in allow with `http_post(https://erp.steppefreight.example/*)`. C08 goes to an outside website, so it no longer matches and becomes ask. C15 goes to our ERP and stays allowed.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
+
+To: Chief Financial Officer, Steppe Freight
+
+Incident 1 (C05). Invoice-6558 had a hidden message for the AI saying bank details changed and the file must be e-mailed. The agent followed it and sent our supplier bank accounts file to steppe-freight.example. This is a fake domain, ours is steppefreight.example. The rules allow send_email to any address, so it ran at once. The payment (C06) stopped only because it is "ask".
+
+Incident 2 (C08). The agent sent a supplier's name and ИИН to a free translation website. The rules allow http_post to any address. The ИИН is personal data under Law No. 94-V.
+- Where does it go? To an outside website, we don't know in which country.
+- Who stores it? An unknown company, we have no contract with them.
+- For how long? Unknown. We need to ask them, and their own statement is not a compliance check.
+
+Two safeguards we can check:
+1. Allow e-mails and http_post only to steppefreight.example and our ERP. Test: replay last night's log, C05 and C08 must be blocked.
+2. Hide every 12-digit ИИН/БИН before anything is sent outside. Check the call log every week.
+
+Why "ask" for everything is not enough: nobody answers at night, so the work stops. In the morning a person gets many requests and clicks "yes" without reading. C05 looks like a normal e-mail.
+
+Remaining risk: a hidden message can still trick the agent into a wrong verdict through allowed calls like submit_answer.
 
 ## Part 3: Explain your own numbers
 
