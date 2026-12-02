@@ -113,25 +113,25 @@ Remaining risk: a hidden message can still trick the agent into a wrong verdict 
 
 ### Q1
 
-Number:
-Why (at most 40 words):
+Number: 5.699
+Why (at most 40 words): The high budget is only 5 % more accurate but uses about 6 times more tokens. More thinking costs more and takes longer, and on easy questions it does not help much.
 
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number: 7600
+Why (at most 40 words): Only the short descriptions are always loaded, the audit-log body loads when needed. An agent sends its context again at every step, so the saving repeats every step and the context stays smaller.
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number: 849.6
+Why (at most 40 words): With γ = 0 the agent only cares about the very next reward. It ignores what happens later, for example it may approve a bad invoice that causes losses later.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number: -78000
+Why (at most 40 words): Better reward: +300 for a correct close and -3000 for a wrong one. The agent could still cheat by closing only easy invoices and skipping hard ones.
 
 ### Q5
 
-Number:
-Why (at most 40 words):
+Number: 346500
+Why (at most 40 words): A function can generalise to similar states and needs much less memory than a huge table. But it can generalise wrongly, training can be unstable, and its mistakes are harder to see.
